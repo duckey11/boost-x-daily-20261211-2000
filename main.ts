@@ -17,6 +17,7 @@ const outputDir = process.env.MAKEFUN_OUTPUT_DIR
   ? resolve(process.env.MAKEFUN_OUTPUT_DIR)
   : "/output";
 
+// Keep the raw bytes: re-serializing would risk drifting from the committed file.
 const source = readFileSync(join(botDir, "POSTS.json"));
 
 // Fail loudly on a malformed list instead of handing the grader garbage.
